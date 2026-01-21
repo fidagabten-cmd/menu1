@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Le Prestige | Café & Restaurant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#f5f5f5;color:#333}
+h1,h2,h3{font-family:'Playfair Display',serif}
+section{padding:80px 10%}
+
+/* NAV */
+nav{
+position:fixed;top:0;width:100%;
+background:rgba(0,0,0,.85);
+padding:15px 10%;
+display:flex;justify-content:space-between;
+z-index:1000
+}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover{color:#caa24d}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085") center/cover;
+display:flex;align-items:center;justify-content:center;
+color:#fff;position:relative
+}
+.hero::after{
+content:"";position:absolute;inset:0;
+background:rgba(0,0,0,.55)
+}
+.hero-content{position:relative;text-align:center}
+.hero h1{font-size:60px;letter-spacing:3px}
+.hero p{font-size:18px;margin-top:10px}
+
+/* IMAGE HEADER */
+.header-img{
+height:300px;border-radius:50px;
+background-size:cover;background-position:center;
+display:flex;align-items:center;
+padding:200px;color:#fff;
+position:relative;margin-bottom:50px
+}
+.header-img::after{
+content:"";position:absolute;inset:10;
+background:rgba(0,0,0,.45);border-radius:40px
+}
+.header-img h2{position:relative;font-size:36px}
+
+/* MENU */
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px
+}
+.card{
+background:#fff;border-radius:18px;
+padding:25px;
+box-shadow:0 15px 30px rgba(0,0,0,.1)
+}
+.item{
+display:flex;justify-content:space-between;
+margin:12px 0;font-size:14px
+}
+.price{color:#caa24d;font-weight:500}
+.add{
+background:#caa24d;border:none;
+color:#000;padding:4px 12px;
+border-radius:20px;cursor:pointer
+}
+
+/* SMALL IMAGE */
+.mini-img{
+width:60px;height:60px;
+border-radius:12px;
+object-fit:cover;margin-right:10px
+}
+.flex{display:flex;align-items:center}
+
+/* CART */
+.cart{
+position:fixed;right:20px;bottom:20px;
+width:320px;background:#fff;
+border-radius:20px;padding:18px;
+box-shadow:0 15px 35px rgba(0,0,0,.25)
+}
+.cart h3{margin-bottom:10px}
+.cart input{
+width:100%;padding:8px;
+border-radius:10px;border:1px solid #ccc;
+margin-bottom:10px
+}
+.cart ul{list-style:none;max-height:220px;overflow:auto}
+.cart li{font-size:13px;margin-bottom:6px}
+.total{font-weight:bold;margin-top:10px}
+.send{
+width:100%;background:#25D366;
+color:#fff;border:none;
+padding:10px;border-radius:20px;
+margin-top:10px;cursor:pointer
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div style="color:#caa24d;font-weight:700">Le Prestige</div>
+<div>
+<a href="#cafe">Café</a>
+<a href="#jus">Jus</a>
+<a href="#glace">Glaces</a>
+<a href="#dessert">Desserts</a>
+<a href="#petitdej">Petit-déjeuner</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Le Prestige</h1>
+<p>Café & Restaurant ☕</p>
+</div>
+</section>
+
+<!-- CAFÉ -->
+<section id="cafe">
+<div class="header-img" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93')">
+<h2>☕ Cafés</h2>
+</div>
+
+<div class="menu-grid">
+<div class="card">
+<div class="item">☕ Café Express <span class="price">4 DT <button class="add" onclick="addItem('Café Express',4)">+</button></span></div>
+<div class="item">☕ Cappuccino <span class="price">6 DT <button class="add" onclick="addItem('Cappuccino',6)">+</button></span></div>
+<div class="item">☕ Café Latte <span class="price">6.5 DT <button class="add" onclick="addItem('Café Latte',6.5)">+</button></span></div>
+<div class="item">☕ Allongé <span class="price">5 DT <button class="add" onclick="addItem('Allongé',5)">+</button></span></div>
+<div class="item">☕ Café Crème <span class="price">6 DT <button class="add" onclick="addItem('Café Crème',6)">+</button></span></div>
+</div>
+</div>
+</section>
+
+<!-- JUS -->
+<section id="jus">
+<div class="header-img" style="background-image:url('https://png.pngtree.com/thumb_back/fh260/background/20250526/pngtree-colorful-fruit-juices-and-fresh-ingredients-for-healthy-summer-refreshments-beverages-image_17346058.jpg')">
+<h2>🍹 Jus</h2>
+</div>
+
+<div class="menu-grid">
+<div class="card">
+<div class="item">🍊 Jus d'Orange <span class="price">8 DT <button class="add" onclick="addItem('Jus d\'Orange',8)">+</button></span></div>
+<div class="item">🍋 Citronnade <span class="price">7 DT <button class="add" onclick="addItem('Citronnade',7)">+</button></span></div>
+<div class="item">🍓 Jus de Fraise <span class="price">9 DT <button class="add" onclick="addItem('Jus de Fraise',9)">+</button></span></div>
+<div class="item">🍌 Jus de Banane <span class="price">8.5 DT <button class="add" onclick="addItem('Jus de Banane',8.5)">+</button></span></div>
+<div class="item">🍏 Jus de Pomme <span class="price">8 DT <button class="add" onclick="addItem('Jus de Pomme',8)">+</button></span></div>
+</div>
+</div>
+</section>
+
+<!-- GLACES -->
+<section id="glace">
+<div class="header-img" style="background-image:url('https://img.freepik.com/photos-premium/rangee-cones-creme-glacee-lettre-f-dessus_1230717-180358.jpg')">
+<h2>🍨 Glaces</h2>
+</div>
+
+<div class="menu-grid">
+<div class="card">
+<div class="item">🍨 1 Boule <span class="price">4 DT <button class="add" onclick="addItem('1 Boule',4)">+</button></span></div>
+<div class="item">🍨 2 Boules <span class="price">7 DT <button class="add" onclick="addItem('2 Boules',7)">+</button></span></div>
+<div class="item">🍨 Spécial <span class="price">10 DT <button class="add" onclick="addItem('Glace Spéciale',10)">+</button></span></div>
+</div>
+</div>
+</section>
+
+<!-- DESSERT -->
+<section id="dessert">
+<div class="header-img" style="background-image:url('https://images.unsplash.com/photo-1606313564200-e75d5e30476c')">
+<h2>🍰 Desserts</h2>
+</div>
+
+<div class="menu-grid">
+<div class="card">
+<div class="item">🍫 Fondant Chocolat <span class="price">9 DT <button class="add" onclick="addItem('Fondant Chocolat',9)">+</button></span></div>
+<div class="item">🍰 Tiramisu <span class="price">9 DT <button class="add" onclick="addItem('Tiramisu',9)">+</button></span></div>
+<div class="item">🍪 Brownies <span class="price">8 DT <button class="add" onclick="addItem('Brownies',8)">+</button></span></div>
+<div class="item">🥐 Croissant <span class="price">4 DT <button class="add" onclick="addItem('Croissant',4)">+</button></span></div>
+<div class="item">🍰 Cake Maison <span class="price">5 DT <button class="add" onclick="addItem('Cake Maison',5)">+</button></span></div>
+</div>
+</div>
+</section>
+
+<!-- PETIT DEJ -->
+<section id="petitdej">
+<div class="header-img" style="background-image:url('https://images.unsplash.com/photo-1525351484163-7529414344d8')">
+<h2>🥐 Petit-déjeuner</h2>
+</div>
+
+<div class="menu-grid">
+<div class="card">
+<div class="item">☕ Classique (Croissant ou Cake + Café + Eau 0.5L)
+<span class="price">12 DT <button class="add" onclick="addItem('Petit-déjeuner Classique',12)">+</button></span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PANIER -->
+<div class="cart">
+<h3>🧾 Commande</h3>
+<input id="table" placeholder="Numéro de table (obligatoire)">
+<ul id="list"></ul>
+<div class="total">Total: <span id="total">0</span> DT</div>
+<button class="send" onclick="send()">Envoyer via WhatsApp</button>
+</div>
+
+<script>   let cart=[],total=0;
+
+function addItem(n,p){
+cart.push({n,p});
+update();
+}
+
+function removeItem(index){
+cart.splice(index,1);
+update();
+}
+
+function update(){
+let l=document.getElementById("list");
+l.innerHTML="";
+total=0;
+cart.forEach((i,idx)=>{
+total+=i.p;
+l.innerHTML+=`
+<li>
+<span>${i.n} - ${i.p} DT</span>
+<button class="remove" onclick="removeItem(${idx})">✕</button>
+</li>`;
+});
+document.getElementById("total").innerText=total.toFixed(2);
+}
+
+function send(){
+let t=document.getElementById("table").value;
+if(!t){alert("Numéro de table obligatoire");return;}
+if(cart.length===0){alert("Commande vide");return;}
+
+let m="Commande - Table "+t+"\n";
+cart.forEach(i=>m+="- "+i.n+" : "+i.p+" DT\n");
+m+="Total: "+total.toFixed(2)+" DT";
+
+window.open("https://wa.me/21696788447?text="+encodeURIComponent(m));
+}
+</script>
+
+</body>
+</html>
